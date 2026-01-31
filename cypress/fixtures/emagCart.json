@@ -1,0 +1,28 @@
+{
+  "homeUrl": "https://www.emag.ro/",
+  "brandName": "sony",
+  "selectors": {
+    "acceptCookies": ".js-accept",
+    "menuElectro": "[data-id=\"190\"] > .js-megamenu-list-department-link",
+    "menuTvs": "body > div.main-container-outer.acc-toolbox-target-container > div.megamenu-container.megamenu-always-open > div > div.megamenu-details.megamenu-visible > div.megamenu-details-department.collapse-group.megamenu-visible > div.megamenu-details-department-items > ul > li:nth-child(1) > div.megamenu-group.collapse.megamenu-group-4078 > a:nth-child(1)",
+    "sortDropdown": ":nth-child(1) > .sort-control-btn-dropdown > .btn",
+    "sortPriceDesc": ":nth-child(4) > .js-sort-option",
+    "rating3Stars": "#js-filter-6419-collapse a[href=\"https://www.emag.ro/televizoare/rating,star-3/sort-pricedesc/c?ref=lst_leftbar_6419_3-5\"]",
+    "addTvButton": "#card_grid button[data-pnk=\"DG3488MBM\"]",
+    "closeAddedModal": "body > div.ph-modal.modal.fade.ph-modal-fullscreen.product-purchased-modal.modal-version-Rec.in > div > div > div.modal-header > button > i.em.em-close.d-none.d-sm-block.gtm_6046yfqs",
+    "accessoriesCategory": "[href=\"/accesorii-tv/c?ref=search_menu_category\"]",
+    "brandFilterMore": "#js-filter-6415-collapse a.filter-extra-options-btn",
+    "brandInput": "div.form-inline input.form-control",
+    "brandSonyOption": "a[href=\"https://www.emag.ro/accesorii-tv/brand/sony/c?ref=lst_leftmore_6415_10\"]",
+    "applyBrandFilter": "button.js-set-options",
+    "addAccessoryButton": "#card_grid button[data-pnk=\"DXGRX3MBM\"]",
+    "openCart": "a.btn-primary.btn-sm",
+    "totalPrice": ".order-summary-items-price"
+  },
+  "products": {
+    "tvTitle": "#cart-products a[href=\"https://www.emag.ro/televizor-sony-bravia-led-98x90l-248-cm-smart-google-tv-4k-ultra-hd-100hz-clasa-e-xr98x90laep/pd/DG3488MBM/\"]",
+    "accessoryTitle": "#cart-products a[href=\"https://www.emag.ro/ochelari-3d-sony-tehnologie-rf-x105-rf-x1/pd/DXGRX3MBM/\"]",
+    "itemPrice1": "#cart-products div[data-id=\"212270280\"] div.d-none div.d-flex div.line-price-container div.line-prices div.d-inline-flex p.product-new-price",
+    "itemPrice2": "#cart-products div[data-id=\"287886830\"] div.d-none div.d-flex div.line-price-container div.line-prices div.d-inline-flex p.product-new-price"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "stats": [
+    {
+      "label": "Airports Worldwide",
+      "value": "100+",
+      "labelStyles": {
+        "fontSize": "20px",
+        "fontWeight": "300",
+        "color": "rgb(255, 255, 255)"
+      },
+      "valueStyles": {
+        "fontSize": "40px",
+        "fontWeight": "300",
+        "color": "rgb(82, 206, 147)"
+      }
+    }
+  ]
+}
