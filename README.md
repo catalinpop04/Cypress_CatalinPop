@@ -1,20 +1,32 @@
-# CataTest
+# Cypress E2E Test Suite
 
-Cypress E2E test suite.
+End-to-end tests for AirportLabs and eMAG flows using Cypress.
 
-## Connect to GitHub and push
+## Prerequisites
+- Node.js (LTS recommended)
+- npm
 
-1. Open **PowerShell** (or Terminal) and go to the project folder:
-   ```powershell
-   cd d:\Cypress
-   ```
-2. Run the push script:
-   ```powershell
-   .\push-to-github.ps1
-   ```
-   If you get an execution policy error, run:
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\push-to-github.ps1
-   ```
-3. When prompted, sign in to GitHub (use a [Personal Access Token](https://github.com/settings/tokens) as password).
-4. Your repo will be at: https://github.com/catalinpop04/CataTest
+## Installation
+```powershell
+npm install
+```
+
+## Run tests
+```powershell
+npx cypress run
+```
+
+## Open Cypress UI
+```powershell
+npx cypress open
+```
+
+## Cypress version
+This project uses Cypress `15.9.0` (see `package.json`).
+
+## Project structure
+- `cypress/e2e/` — test specs (scenarios)
+- `cypress/fixtures/` — test data and selectors used by specs
+- `cypress/support/` — shared commands and setup
+- `cypress/support/pages/` — page objects (e.g., `EmagShoppingPage.js`)
+- `TEST_DESIGN.md` — test design notes
