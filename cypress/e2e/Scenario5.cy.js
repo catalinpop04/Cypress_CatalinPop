@@ -1,48 +1,39 @@
-describe('Scenario 5 | DataLayer for social link click', () => {
-  const socialLink = {
-    name: 'LinkedIn',
-    href: 'https://www.linkedin.com/company/airportlabs/',
-    domain: 'linkedin.com',
-  };
+describe('Scenario 5 | Careers page', () => {
+  const careersUrl = 'https://www.airportlabs.com/careers';
+  const heroHeading = 'Become a Key Part of Global Aviation Efficiency';
+  const openingsHeading = 'Current Opportunities';
+  const roleTitle = 'Automation QA Engineer';
+  const applyNowText = 'Apply Now';
+  const applyNowSelector = 'a.button.w-inline-block';
 
   beforeEach(() => {
-    cy.visit('https://www.airportlabs.com/');
-
-    // Dismiss cookie banner if present
-    cy.get('body').then(($body) => {
-      const agreeButton = $body.find('button:contains("Agree")');
-      if (agreeButton.length) {
-        cy.wrap(agreeButton).click();
-      }
-    });
-
-    cy.scrollTo('bottom');
+    cy.visit(careersUrl);
+    cy.dismissCookieBanner();
   });
 
-  it('records a dataLayer event when a social link is clicked', () => {
-    // Step 1: Link is visible before clicking.
-    cy.get(`a[href='${socialLink.href}']`)
+  it('opens a role and validates mailto apply link', () => {
+    cy.contains('h1', heroHeading).should('be.visible');
+
+    cy.contains('h2', openingsHeading)
+      .scrollIntoView()
+      .should('be.visible');
+
+    // Open the QA role card by its label.
+    cy.contains(roleTitle)
+      .scrollIntoView({ block: 'center' })
       .should('be.visible')
-      .and('have.attr', 'href', socialLink.href);
+      .click({ force: true });
 
-    // Step 2: dataLayer exists and initial length is captured.
-    cy.window().its('dataLayer').should('be.an', 'array');
-    cy.window().then((win) => {
-      const initialLength = win.dataLayer.length;
-
-      // Step 3: Prevent navigation and click the link.
-      cy.get(`a[href='${socialLink.href}']`).then(($link) => {
-        $link[0].addEventListener('click', (e) => e.preventDefault());
+    // Verify the Apply Now button opens the mail client.
+    cy.contains(applyNowSelector, applyNowText)
+      .scrollIntoView({ block: 'center' })
+      .should('be.visible')
+      .then(($link) => {
+        const href = $link.attr('href');
+        expect(
+          href,
+          'Apply Now should open mail client via mailto:careers@airportlabs.com'
+        ).to.equal('mailto:careers@airportlabs.com');
       });
-      cy.get(`a[href='${socialLink.href}']`).click();
-
-      // Step 4: dataLayer length increases and contains the link domain.
-      cy.window().then((updatedWin) => {
-        expect(updatedWin.dataLayer.length).to.be.greaterThan(initialLength);
-        const lastEvent = updatedWin.dataLayer[updatedWin.dataLayer.length - 1];
-        const payload = JSON.stringify(lastEvent).toLowerCase();
-        expect(payload).to.include(socialLink.domain);
-      });
-    });
   });
 });
