@@ -1,19 +1,20 @@
 /**
- * Verifies the contact page title (h1.display-heading):
+ * Verifies the contact page title (data-cy=contact-title):
  * - Title text
  * - Font size and font weight
  * - Visibility on desktop viewport
  * - Visibility on mobile viewport
  */
 describe('Contact page title: text, font size/weight, visibility on desktop and mobile', () => {
-  const titleSelector = 'h1.display-heading';
+  const titleSelector = '[data-cy=contact-title], h1.display-heading';
   const expectedTitle = "Let's get in touch";
   const DESKTOP_VIEWPORT = { width: 1280, height: 720 };
   const MOBILE_VIEWPORT = { width: 375, height: 667 };
 
   const openContactPage = () => {
     // Go directly to the contact page to avoid hidden mobile nav.
-    cy.visit('https://airportlabs.com/other/get-in-touch');
+    cy.visitContact();
+    cy.dismissCookieBanner();
   };
 
   describe('On desktop viewport', () => {
@@ -23,7 +24,7 @@ describe('Contact page title: text, font size/weight, visibility on desktop and 
     });
 
     it('asserts title text on desktop', () => {
-      cy.get(titleSelector).should('have.text', expectedTitle);
+      cy.get(titleSelector).should('be.visible').and('have.text', expectedTitle);
     });
 
     it('asserts title font size on desktop', () => {
@@ -51,7 +52,7 @@ describe('Contact page title: text, font size/weight, visibility on desktop and 
     });
 
     it('asserts title text on mobile', () => {
-      cy.get(titleSelector).should('have.text', expectedTitle);
+      cy.get(titleSelector).should('be.visible').and('have.text', expectedTitle);
     });
 
     it('asserts title font size on mobile', () => {

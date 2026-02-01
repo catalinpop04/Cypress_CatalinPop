@@ -23,3 +23,20 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+
+Cypress.Commands.add('visitHome', () => {
+  cy.visit('https://www.airportlabs.com/');
+});
+
+Cypress.Commands.add('visitContact', () => {
+  cy.visit('https://airportlabs.com/other/get-in-touch');
+});
+
+Cypress.Commands.add('dismissCookieBanner', () => {
+  cy.get('body').then(($body) => {
+    const agreeButton = $body.find('button:contains("Agree")');
+    if (agreeButton.length) {
+      cy.wrap(agreeButton).click();
+    }
+  });
+});
